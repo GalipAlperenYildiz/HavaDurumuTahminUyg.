@@ -1,0 +1,54 @@
+# Improved Configuration - Sprint 2
+project_name: "weather-classification-improved"
+seed: 42
+
+# Data
+data:
+  root_dir: "../Weather-Detection-Using-Images-master/Data"
+  classes: ["cloudy", "sunny", "rainy", "snowy", "foggy"]  # 0=cloudy, 1=sunny, 2=rainy, 3=snowy, 4=foggy
+  split_ratios: [0.7, 0.15, 0.15]  # train, val, test
+  image_size: [224, 224]
+
+# Augmentation - Enhanced
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    random_crop: true
+    random_rotation: 15  # degrees
+    color_jitter:
+      brightness: 0.3
+      contrast: 0.3
+      saturation: 0.3
+      hue: 0.1
+    rand_augment: true  # Use RandAugment for stronger augmentation
+  val:
+    # No augmentation for validation
+
+# Model
+model:
+  name: "resnet18"  # Start with ResNet18, can try efficientnet_b0 later
+  pretrained: true  # ✅ Pretrained weights now available!
+  num_classes: 5
+
+# Training - Improved
+training:
+  batch_size: 32
+  num_epochs: 15  # Increased from 5
+  learning_rate: 0.0003  # Slightly lower for better convergence
+  optimizer: "AdamW"
+  weight_decay: 0.01
+  scheduler: "cosine"
+  label_smoothing: 0.1  # Regularization technique
+  early_stopping:
+    patience: 7  # Increased patience
+    min_delta: 0.001
+
+# Device
+device: "auto"  # auto, cpu, mps, cuda
+
+# Output
+output:
+  model_dir: "models"
+  report_dir: "reports"
+  checkpoint_freq: 1
+

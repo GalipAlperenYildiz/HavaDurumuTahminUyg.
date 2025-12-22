@@ -1,0 +1,5 @@
+[console_scripts]
+weather-api = src.api:main
+weather-infer = src.infer:main
+weather-train = src.train:main
+weather-web = src.web_app:main

@@ -1,0 +1,132 @@
+{
+  "overall": {
+    "accuracy": 0.6873198847262247,
+    "macro_precision": 0.7051473284149341,
+    "macro_recall": 0.6860425531914893,
+    "macro_f1": 0.690305429287425,
+    "weighted_precision": 0.6904471980779973,
+    "weighted_recall": 0.6873198847262247,
+    "weighted_f1": 0.6843882357376548
+  },
+  "per_class": {
+    "cloudy": {
+      "precision": 0.55,
+      "recall": 0.5133333333333333,
+      "f1": 0.5310344827586206,
+      "support": 150
+    },
+    "sunny": {
+      "precision": 0.6984126984126984,
+      "recall": 0.88,
+      "f1": 0.7787610619469026,
+      "support": 150
+    },
+    "foggy": {
+      "precision": 0.5833333333333334,
+      "recall": 0.56,
+      "f1": 0.5714285714285714,
+      "support": 150
+    },
+    "rainy": {
+      "precision": 0.8066666666666666,
+      "recall": 0.8066666666666666,
+      "f1": 0.8066666666666666,
+      "support": 150
+    },
+    "snowy": {
+      "precision": 0.8873239436619719,
+      "recall": 0.6702127659574468,
+      "f1": 0.7636363636363637,
+      "support": 94
+    }
+  },
+  "confusion_matrix": [
+    [
+      77,
+      32,
+      28,
+      9,
+      4
+    ],
+    [
+      5,
+      132,
+      7,
+      5,
+      1
+    ],
+    [
+      37,
+      14,
+      84,
+      13,
+      2
+    ],
+    [
+      6,
+      8,
+      14,
+      121,
+      1
+    ],
+    [
+      15,
+      3,
+      11,
+      2,
+      63
+    ]
+  ],
+  "most_confused_pairs": [
+    {
+      "true_class": "foggy",
+      "predicted_class": "cloudy",
+      "count": 37
+    },
+    {
+      "true_class": "cloudy",
+      "predicted_class": "sunny",
+      "count": 32
+    },
+    {
+      "true_class": "cloudy",
+      "predicted_class": "foggy",
+      "count": 28
+    },
+    {
+      "true_class": "snowy",
+      "predicted_class": "cloudy",
+      "count": 15
+    },
+    {
+      "true_class": "foggy",
+      "predicted_class": "sunny",
+      "count": 14
+    },
+    {
+      "true_class": "rainy",
+      "predicted_class": "foggy",
+      "count": 14
+    },
+    {
+      "true_class": "foggy",
+      "predicted_class": "rainy",
+      "count": 13
+    },
+    {
+      "true_class": "snowy",
+      "predicted_class": "foggy",
+      "count": 11
+    },
+    {
+      "true_class": "cloudy",
+      "predicted_class": "rainy",
+      "count": 9
+    },
+    {
+      "true_class": "rainy",
+      "predicted_class": "sunny",
+      "count": 8
+    }
+  ]
+}

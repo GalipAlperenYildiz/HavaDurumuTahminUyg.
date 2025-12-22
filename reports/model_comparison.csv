@@ -1,0 +1,2 @@
+Model,Accuracy,Macro F1,Macro Precision,Macro Recall
+efficientnet_b0_pretrained,0.8631,0.8674,0.8785,0.8622

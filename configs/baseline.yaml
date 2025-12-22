@@ -1,0 +1,51 @@
+# Baseline Configuration
+project_name: "weather-classification"
+seed: 42
+
+# Data
+data:
+  root_dir: "../Weather-Detection-Using-Images-master/Data"
+  classes: ["cloudy", "sunny", "rainy", "snowy", "foggy"]  # 0=cloudy, 1=sunny, 2=rainy, 3=snowy, 4=foggy
+  split_ratios: [0.7, 0.15, 0.15]  # train, val, test
+  image_size: [224, 224]
+
+# Augmentation
+augmentation:
+  train:
+    horizontal_flip: 0.5
+    random_crop: true
+    color_jitter:
+      brightness: 0.2
+      contrast: 0.2
+      saturation: 0.2
+      hue: 0.1
+  val:
+    # No augmentation for validation
+
+# Model
+model:
+  name: "resnet18"  # or "efficientnet_b0"
+  pretrained: false  # Set to false if SSL issues, true for better results
+  num_classes: 5
+
+# Training
+training:
+  batch_size: 32
+  num_epochs: 5  # Reduced for faster testing, increase to 10 for full training
+  learning_rate: 0.001
+  optimizer: "AdamW"
+  weight_decay: 0.01
+  scheduler: "cosine"
+  early_stopping:
+    patience: 5
+    min_delta: 0.001
+
+# Device
+device: "auto"  # auto, cpu, mps, cuda
+
+# Output
+output:
+  model_dir: "models"
+  report_dir: "reports"
+  checkpoint_freq: 1
+

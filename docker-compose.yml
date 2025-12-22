@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  weather-classification:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: weather-classification-app
+    ports:
+      - "7860:7860"  # Gradio web app
+      - "8000:8000"  # FastAPI (optional)
+    volumes:
+      - ./models:/app/models
+      - ./reports:/app/reports
+      - ./data:/app/data
+      - ./configs:/app/configs
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    command: ["python", "-m", "src.web_app", "--port", "7860"]
+
